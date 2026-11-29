@@ -1,0 +1,6 @@
+{
+  "name": "pmcro",
+  "version": "0.1.0",
+  "description": "Five independent PMCR-O role skills: orchestrate, plan, make, check, reflect. Each skill is a bounded cognitive role in the Plan-Make-Check-Reflect-Orchestrate cycle.",
+  "skills": ["./skills/"]
+}

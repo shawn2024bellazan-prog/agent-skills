@@ -38,6 +38,12 @@
       "description": "Reference for output-styles/: custom instruction sets that adjust how the agent works."
     },
     {
+      "name": "pmcro",
+      "version": "0.1.0",
+      "description": "Five independent PMCR-O role skills: orchestrate, plan, make, check, reflect.",
+      "path": "./plugins/pmcro"
+    },
+    {
       "name": "projects",
       "source": "./plugins/projects",
       "description": "Reference for projects/: auto memory, per project (global scope)."

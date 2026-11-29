@@ -1,0 +1,28 @@
+{
+  "$schema": "pmcro/orchestrate/request/v1",
+  "goal": {
+    "type": "string",
+    "description": "Natural-language objective or repaired seed",
+    "required": true
+  },
+  "instanceId": {
+    "type": "string",
+    "description": "Workspace identity: <owner>/<repo>@<branch> or absolute path",
+    "required": true
+  },
+  "flags": {
+    "type": "array",
+    "items": { "type": "string" },
+    "description": "Ambiguity flags from /pmcro:interpret",
+    "required": false
+  },
+  "authority": {
+    "type": "object",
+    "properties": {
+      "registered": { "type": "boolean", "const": false },
+      "activated": { "type": "boolean", "const": false },
+      "executed": { "type": "boolean", "const": false }
+    },
+    "required": true
+  }
+}

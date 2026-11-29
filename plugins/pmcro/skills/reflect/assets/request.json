@@ -1,0 +1,32 @@
+{
+  "$schema": "pmcro/reflect/request/v1",
+  "check_verdict": {
+    "type": "object",
+    "description": "pmcro.check/v1 verdict record",
+    "required": true
+  },
+  "plan": {
+    "type": "object",
+    "description": "Original pmcro-plan/v1 record",
+    "required": true
+  },
+  "instanceId": {
+    "type": "string",
+    "description": "Workspace identity",
+    "required": true
+  },
+  "trail_id": {
+    "type": "string",
+    "description": "Trail frame identifier, e.g. TaaP-001-F006",
+    "required": false
+  },
+  "authority": {
+    "type": "object",
+    "properties": {
+      "registered": { "type": "boolean", "const": false },
+      "activated": { "type": "boolean", "const": false },
+      "executed": { "type": "boolean", "const": false }
+    },
+    "required": true
+  }
+}

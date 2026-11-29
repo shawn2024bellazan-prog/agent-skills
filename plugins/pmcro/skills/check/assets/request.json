@@ -1,0 +1,27 @@
+{
+  "$schema": "pmcro/check/request/v1",
+  "plan": {
+    "type": "object",
+    "description": "pmcro-plan/v1 record from planner",
+    "required": true
+  },
+  "maker_evidence": {
+    "type": "object",
+    "description": "Raw dispatcher result from maker (pmcro.make/v1)",
+    "required": true
+  },
+  "instanceId": {
+    "type": "string",
+    "description": "Workspace identity",
+    "required": true
+  },
+  "authority": {
+    "type": "object",
+    "properties": {
+      "registered": { "type": "boolean", "const": false },
+      "activated": { "type": "boolean", "const": false },
+      "executed": { "type": "boolean", "const": false }
+    },
+    "required": true
+  }
+}

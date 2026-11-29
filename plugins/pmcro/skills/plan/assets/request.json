@@ -1,0 +1,38 @@
+{
+  "$schema": "pmcro/plan/request/v1",
+  "goal": {
+    "type": "string",
+    "description": "Bounded objective from orchestrator",
+    "required": true
+  },
+  "instanceId": {
+    "type": "string",
+    "description": "Workspace identity",
+    "required": true
+  },
+  "domain": {
+    "type": "string",
+    "description": "Narrowest validated domain from orchestrator",
+    "required": true
+  },
+  "stop_condition": {
+    "type": "string",
+    "description": "Measurable completion criterion",
+    "required": true
+  },
+  "constraints": {
+    "type": "array",
+    "items": { "type": "string" },
+    "description": "Planning constraints",
+    "required": false
+  },
+  "authority": {
+    "type": "object",
+    "properties": {
+      "registered": { "type": "boolean", "const": false },
+      "activated": { "type": "boolean", "const": false },
+      "executed": { "type": "boolean", "const": false }
+    },
+    "required": true
+  }
+}

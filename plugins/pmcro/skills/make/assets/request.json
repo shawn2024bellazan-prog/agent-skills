@@ -1,0 +1,32 @@
+{
+  "$schema": "pmcro/make/request/v1",
+  "plan": {
+    "type": "object",
+    "description": "pmcro-plan/v1 record from planner",
+    "required": true
+  },
+  "step_id": {
+    "type": "string",
+    "pattern": "^P[0-9]+$",
+    "description": "Step identifier to execute, e.g. P1",
+    "required": true
+  },
+  "execute": {
+    "type": "boolean",
+    "description": "Must be true for real execution; false returns dry-run",
+    "required": true
+  },
+  "instanceId": {
+    "type": "string",
+    "description": "Workspace identity",
+    "required": true
+  },
+  "authority": {
+    "type": "object",
+    "properties": {
+      "registered": { "type": "boolean", "const": false },
+      "activated": { "type": "boolean", "const": false }
+    },
+    "required": true
+  }
+}
