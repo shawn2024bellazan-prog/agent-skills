@@ -26,6 +26,7 @@ Do not plan, execute, or approve. Do not infer capabilities from names alone. Do
 ## Invocation Card
 
 ```
+load_agent(pmcro-orchestrator)
 load_skill(plan)
 load_skill(make)
 load_skill(check)
@@ -35,7 +36,7 @@ load_reference(cascade-contract.md)
 
 ```
 $space:com.example.platform
-@orchestrator
+@Orchestrator Agent
 /pmcro:orchestrate "<goal>"
 ```
 
