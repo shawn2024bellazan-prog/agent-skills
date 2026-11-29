@@ -1,0 +1,11 @@
+<Router AppAssembly="@typeof(@@APP_CLASS@@).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(@@LAYOUT_CLASS@@)" />
+    </Found>
+    <NotFound>
+        <PageTitle>Not found</PageTitle>
+        <LayoutView Layout="@typeof(@@LAYOUT_CLASS@@)">
+            <p>@@NOT_FOUND_MESSAGE@@</p>
+        </LayoutView>
+    </NotFound>
+</Router>

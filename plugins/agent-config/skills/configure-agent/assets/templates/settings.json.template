@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": ["@@TOOL_1@@", "@@TOOL_2@@"],
+    "deny": []
+  },
+  "env": {
+    "@@ENV_KEY@@": "@@ENV_VALUE@@"
+  }
+}

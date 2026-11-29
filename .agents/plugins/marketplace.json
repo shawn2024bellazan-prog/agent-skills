@@ -13,24 +13,9 @@
       "description": "Reference for AGENTS root files and project/global .claude/ directories: instructions, MCP servers, settings, keybindings, app state."
     },
     {
-      "name": "rules",
-      "source": "./plugins/rules",
-      "description": "Reference for rules/: topic-scoped instructions, optionally gated by file paths."
-    },
-    {
-      "name": "skills",
-      "source": "./plugins/skills",
-      "description": "Reference for skills/: reusable prompts invoked by name, each a folder with SKILL.md."
-    },
-    {
-      "name": "commands",
-      "source": "./plugins/commands",
-      "description": "Reference for commands/: single-file prompts invoked with /name."
-    },
-    {
-      "name": "output-styles",
-      "source": "./plugins/output-styles",
-      "description": "Reference for output-styles/: custom instruction sets that adjust how the agent works."
+      "name": "agent-memory",
+      "source": "./plugins/agent-memory",
+      "description": "Reference for agent-memory/: persistent memory for subagents."
     },
     {
       "name": "agents",
@@ -38,19 +23,19 @@
       "description": "Reference for agents/: specialized subagents with their own context window."
     },
     {
-      "name": "workflows",
-      "source": "./plugins/workflows",
-      "description": "Reference for workflows/: dynamic workflow scripts that orchestrate many subagents."
+      "name": "commands",
+      "source": "./plugins/commands",
+      "description": "Reference for commands/: single-file prompts invoked with /name."
     },
     {
-      "name": "agent-memory",
-      "source": "./plugins/agent-memory",
-      "description": "Reference for agent-memory/: persistent memory for subagents."
+      "name": "dotnet-maui",
+      "description": "Scaffold a .NET MAUI or Blazor working directory with progressive disclosure: stub pages \u2192 full dotnet new project.",
+      "source": "./plugins/dotnet-maui"
     },
     {
-      "name": "themes",
-      "source": "./plugins/themes",
-      "description": "Reference for themes/: custom color themes (global scope)."
+      "name": "output-styles",
+      "source": "./plugins/output-styles",
+      "description": "Reference for output-styles/: custom instruction sets that adjust how the agent works."
     },
     {
       "name": "projects",
@@ -58,9 +43,29 @@
       "description": "Reference for projects/: auto memory, per project (global scope)."
     },
     {
+      "name": "rules",
+      "source": "./plugins/rules",
+      "description": "Reference for rules/: topic-scoped instructions, optionally gated by file paths."
+    },
+    {
       "name": "skill-creator",
       "source": "./plugins/skill-creator",
       "description": "Author focused agent skills; add references, assets, scripts, and host-specific outputs only when useful or required by the target repository, then validate the result."
+    },
+    {
+      "name": "skills",
+      "source": "./plugins/skills",
+      "description": "Reference for skills/: reusable prompts invoked by name, each a folder with SKILL.md."
+    },
+    {
+      "name": "themes",
+      "source": "./plugins/themes",
+      "description": "Reference for themes/: custom color themes (global scope)."
+    },
+    {
+      "name": "workflows",
+      "source": "./plugins/workflows",
+      "description": "Reference for workflows/: dynamic workflow scripts that orchestrate many subagents."
     }
   ]
 }

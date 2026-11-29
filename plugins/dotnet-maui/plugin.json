@@ -1,0 +1,6 @@
+{
+  "name": "dotnet-maui",
+  "version": "0.1.0",
+  "description": "Scaffold a .NET MAUI or Blazor working directory with progressive disclosure: stub pages → full dotnet new project.",
+  "skills": ["./skills/"]
+}

@@ -24,6 +24,9 @@ EXT = ".md"
 ENTRY = ""
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 EXAMPLES = Path(__file__).resolve().parent.parent / "assets" / "examples"
+REFERENCES = Path(__file__).resolve().parent.parent / "references"
+TEMPLATES = Path(__file__).resolve().parent.parent / "assets" / "templates"
+
 
 TEMPLATE = r"""---
 description: @@DESCRIPTION@@
@@ -69,6 +72,10 @@ def main():
     ap.add_argument("--description", help="one-sentence description used in frontmatter")
     ap.add_argument("--example", help="write a documented sample verbatim (see --list-examples)")
     ap.add_argument("--list-examples", action="store_true", help="list bundled documented samples and exit")
+    ap.add_argument("--show-references", action="store_true",
+                    help="list the mirrored references/ tree and exit (progressive disclosure)")
+    ap.add_argument("--template", action="store_true",
+                    help="write a customisable template from assets/templates/ (use with --name)")
     ap.add_argument("--scope", choices=["project", "global"], default="project",
                     help="project: ./.agents  |  global: ~/.agents (default: project)")
     ap.add_argument("--root", help="explicit .agents directory; overrides --scope")
@@ -85,6 +92,57 @@ def main():
     if args.list_examples:
         found = list_examples()
         print("\n".join(found) if found else "(no bundled examples)")
+        return
+    if args.show_references:
+        if REFERENCES.is_dir():
+            files = sorted(p.relative_to(REFERENCES).as_posix()
+                           for p in REFERENCES.rglob("*") if p.is_file())
+            print("\n".join(files) if files else "(no reference files)")
+        else:
+            print("(no references/ directory)")
+        return
+
+    if args.template:
+        if not TEMPLATES.is_dir():
+            fail("no assets/templates/ directory in this plugin")
+        tmpl_files = sorted(p for p in TEMPLATES.rglob("*") if p.is_file())
+        if not tmpl_files:
+            fail("no template files found in assets/templates/")
+        # Pick the first template file (or one matching --name if given)
+        chosen = tmpl_files[0]
+        if args.name:
+            candidates = [f for f in tmpl_files if args.name in f.stem]
+            if candidates:
+                chosen = candidates[0]
+        content = chosen.read_text(encoding="utf-8")
+        if args.name:
+            content = content.replace("@@NAME@@", args.name)
+        if args.description:
+            content = content.replace("@@DESCRIPTION@@", args.description)
+        # Determine target using same LAYOUT logic as blank skeleton
+        base = Path(args.root).expanduser() if args.root else (
+            Path.home() / ".agents" if args.scope == "global" else Path.cwd() / ".agents")
+        base_r = base.resolve()
+        if LAYOUT == "file":
+            if not args.name:
+                fail("--name is required with --template")
+            target = base / SUBDIR / f"{args.name}{EXT}"
+        elif LAYOUT == "folder":
+            if not args.name:
+                fail("--name is required with --template")
+            target = base / SUBDIR / args.name / (ENTRY or chosen.name)
+        else:  # single
+            target = base / SUBDIR / (ENTRY or chosen.name)
+        if base_r not in target.resolve().parents:
+            fail("resolved target escapes the .agents directory")
+        if args.dry_run:
+            print(f"[dry-run] would write {target}\n---\n{content}\n")
+            return
+        if target.exists() and not args.force:
+            fail(f"{target} already exists (use --force to overwrite)", 3)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
+        print(f"wrote {target}")
         return
 
     base = Path(args.root).expanduser() if args.root else (

@@ -1,0 +1,12 @@
+@* @@COMPONENT_DESCRIPTION@@ *@
+@page "/@@ROUTE@@"
+
+<PageTitle>@@TITLE@@</PageTitle>
+
+<h1>@@HEADING@@</h1>
+
+<p>@@BODY@@</p>
+
+@code {
+    // @@CODE_COMMENT@@
+}
