@@ -1,0 +1,3 @@
+- [Review style](feedback_review_style.md) - group findings by severity
+- [Release freeze](project_release_freeze.md) - flag risky changes until the mobile release ships
+- [Security checklist](reference_checklist.md) - where the team's review checklist lives

@@ -57,9 +57,9 @@ Turn a useful dynamic AGENTS workflow into a reusable script while preserving pr
 This skill bundles `scripts/scaffold.py`, which writes a dynamic workflow stub into the installing project's `.agents/` directory, so the plugin's convention becomes a real file without hand-copying a template. The script is loaded only when you need it; nothing here has to be read first.
 
 1. Collect the inputs above. Ask only for what is missing.
-2. Preview: `python scripts/scaffold.py --name my-workflow --description "What it is for" --dry-run`
+2. Preview a blank skeleton: `python scripts/scaffold.py --name my-workflow --description "What it is for" --dry-run`
 3. Apply by dropping `--dry-run`. Add `--scope global` for `~/.agents`, or `--root <dir>` for an explicit `.agents` directory.
-4. Edit the generated TODO text, then run the Validation checklist.
+4. Edit any TODO text, then run the Validation checklist.
 
 The script never overwrites an existing file without `--force`, rejects names that are not lowercase-hyphen, and refuses any target outside the chosen `.agents` directory. It needs only Python 3.
 
