@@ -1,6 +1,6 @@
 ---
 name: PMCR-O Reflector
-model: claude-opus-5-5
+model: ollama
 skills:
   - type: custom
     skill_id: pmcro/reflect
