@@ -51,6 +51,17 @@ Write focused, maintainable AGENTS rules and choose when they load, without pres
 | Combining unrelated topics in one file | Split the content into focused rule files. |
 | Using global rules for team requirements | Put shared rules in the project configuration. |
 
+## Generate the file
+
+This skill bundles `scripts/scaffold.py`, which writes a topic rule file (optionally gated by --paths globs) into the installing project's `.agents/` directory, so the plugin's convention becomes a real file without hand-copying a template. The script is loaded only when you need it; nothing here has to be read first.
+
+1. Collect the inputs above. Ask only for what is missing.
+2. Preview: `python scripts/scaffold.py --name my-rule --description "What it is for" --dry-run`
+3. Apply by dropping `--dry-run`. Add `--scope global` for `~/.agents`, or `--root <dir>` for an explicit `.agents` directory.
+4. Edit the generated TODO text, then run the Validation checklist.
+
+The script never overwrites an existing file without `--force`, rejects names that are not lowercase-hyphen, and refuses any target outside the chosen `.agents` directory. It needs only Python 3.
+
 ## References
 
 See the plugin README for the directory overview.

@@ -50,6 +50,17 @@ Define a reusable AGENTS response mode while keeping it distinct from always-on 
 | Using a style for task-specific procedures | Put repeatable task workflows in a skill. |
 | Accidentally replacing default coding instructions | Set `keep-coding-instructions: true` when they must remain active. |
 
+## Generate the file
+
+This skill bundles `scripts/scaffold.py`, which writes an output style into the installing project's `.agents/` directory, so the plugin's convention becomes a real file without hand-copying a template. The script is loaded only when you need it; nothing here has to be read first.
+
+1. Collect the inputs above. Ask only for what is missing.
+2. Preview: `python scripts/scaffold.py --name my-output-style --description "What it is for" --dry-run`
+3. Apply by dropping `--dry-run`. Add `--scope global` for `~/.agents`, or `--root <dir>` for an explicit `.agents` directory.
+4. Edit the generated TODO text, then run the Validation checklist.
+
+The script never overwrites an existing file without `--force`, rejects names that are not lowercase-hyphen, and refuses any target outside the chosen `.agents` directory. It needs only Python 3.
+
 ## References
 
 See the plugin README for the directory overview.

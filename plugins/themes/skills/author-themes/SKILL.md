@@ -50,6 +50,17 @@ Create a global AGENTS color theme using a supported base preset and explicit to
 | Replacing the whole palette unnecessarily | Start from a built-in preset and override only the desired tokens. |
 | Selecting the wrong custom theme | Match the selector slug to the theme file/name. |
 
+## Generate the file
+
+This skill bundles `scripts/scaffold.py`, which writes a theme: a base preset plus a color-token overrides map into the installing project's `.agents/` directory, so the plugin's convention becomes a real file without hand-copying a template. The script is loaded only when you need it; nothing here has to be read first.
+
+1. Collect the inputs above. Ask only for what is missing.
+2. Preview: `python scripts/scaffold.py --name my-theme --description "What it is for" --dry-run`
+3. Apply by dropping `--dry-run`. Add `--scope global` for `~/.agents`, or `--root <dir>` for an explicit `.agents` directory.
+4. Edit the generated TODO text, then run the Validation checklist.
+
+The script never overwrites an existing file without `--force`, rejects names that are not lowercase-hyphen, and refuses any target outside the chosen `.agents` directory. It needs only Python 3.
+
 ## References
 
 See the plugin README for the directory overview.
